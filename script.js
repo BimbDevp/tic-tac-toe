@@ -38,10 +38,37 @@ const gameController = (() => {
     const playRound = (index) => {
         gameboard.markCell(index, activePlayer.marker);
 
+        const winner = checkWinner();
+        if (winner) return winner;
+
         switchPlayer();
+    };
+
+    const winningPattern = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ];
+
+    const checkWinner = () => {
+        const board = gameboard.getBoard();
+        
+        for (let i = 0; i < winningPattern.length; i++) {
+            const combination = winningPattern[i];
+            const a = board[combination[0]];
+            const b = board[combination[1]];
+            const c = board[combination[2]];
+
+            if (a !== "" && a === b && b === c) {
+                return activePlayer;
+            }
+        }
     };
 
     return {getActivePlayer, playRound};
 })();
+
+
+
 
 
