@@ -47,6 +47,8 @@ const gameController = (() => {
         if (tie) return "Tie!";
 
         switchPlayer();
+
+        displayController.renderDisplay();
     };
 
     const winningPattern = [
@@ -86,6 +88,7 @@ const gameController = (() => {
 
 const displayController = (() => {
     const cells = document.querySelectorAll(".board button");
+    const displayName = document.querySelector(".display-name");
     
     
 
@@ -94,10 +97,24 @@ const displayController = (() => {
         cells.forEach((cell, index) => {
         if (board[index]) {
             cell.textContent = board[index];
-        }
+            }
+        });
+    };
+
+    cells.forEach((cell, index) => {
+        cell.addEventListener("click", () => {
+            gameController.playRound(index);
+        });
     });
+
+    const renderDisplay = () => {
+        const players = gameController.getActivePlayer().name;
+        displayName.textContent = players;
     }
 
-    return {renderBoard};
+    return {renderBoard, renderDisplay};
 })();
 
+
+
+displayController.renderDisplay();
