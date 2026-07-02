@@ -41,7 +41,7 @@ const gameController = (() => {
         displayController.renderBoard();
 
         const winner = checkWinner();
-        if (winner) return winner;
+        if (winner) return winner.name;
 
         const tie = checkTie();
         if (tie) return "Tie!";
@@ -89,6 +89,7 @@ const gameController = (() => {
 const displayController = (() => {
     const cells = document.querySelectorAll(".board button");
     const displayName = document.querySelector(".display-name");
+    const result = document.querySelector(".result");
     
     
 
@@ -103,7 +104,10 @@ const displayController = (() => {
 
     cells.forEach((cell, index) => {
         cell.addEventListener("click", () => {
-            gameController.playRound(index);
+            const outcome = gameController.playRound(index);
+            if (outcome) {
+                result.textContent = outcome;
+            } 
         });
     });
 
@@ -111,6 +115,7 @@ const displayController = (() => {
         const players = gameController.getActivePlayer().name;
         displayName.textContent = players;
     }
+
 
     return {renderBoard, renderDisplay};
 })();
