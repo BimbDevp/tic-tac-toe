@@ -38,6 +38,8 @@ const gameController = (() => {
     const playRound = (index) => {
         gameboard.markCell(index, activePlayer.marker);
 
+        displayController.renderBoard();
+
         const winner = checkWinner();
         if (winner) return winner;
 
@@ -82,5 +84,20 @@ const gameController = (() => {
 })();
 
 
+const displayController = (() => {
+    const cells = document.querySelectorAll(".board button");
+    
+    
 
+    const renderBoard = () => {
+        const board = gameboard.getBoard();
+        cells.forEach((cell, index) => {
+        if (board[index]) {
+            cell.textContent = board[index];
+        }
+    });
+    }
+
+    return {renderBoard};
+})();
 
