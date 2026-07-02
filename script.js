@@ -41,6 +41,9 @@ const gameController = (() => {
         const winner = checkWinner();
         if (winner) return winner;
 
+        const tie = checkTie();
+        if (tie) return "Tie!";
+
         switchPlayer();
     };
 
@@ -65,9 +68,18 @@ const gameController = (() => {
         }
     };
 
+    const checkTie = () => {
+        const board = gameboard.getBoard();
+
+        for (let i = 0; i < board.length; i++) {
+            if (board[i] === "") return;
+        }
+
+        return true;
+    };
+
     return {getActivePlayer, playRound};
 })();
-
 
 
 
