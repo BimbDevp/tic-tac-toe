@@ -26,6 +26,8 @@ const gameController = (() => {
     const player1 = createPlayer("Player1", "X");
     const player2 = createPlayer("Player2", "O");
 
+    const getPlayer = () => [player1, player2];
+    
     gameboard.getBoard();
 
     let activePlayer = player1;
@@ -88,7 +90,7 @@ const gameController = (() => {
         board.forEach((_, i) => board[i] = "");
     };
 
-    return {getActivePlayer, playRound};
+    return {getPlayer, getActivePlayer, playRound, reset};
 })();
 
 
@@ -96,20 +98,25 @@ const displayController = (() => {
     const cells = document.querySelectorAll(".board button");
     const displayName = document.querySelector(".display-name");
     const result = document.querySelector(".result");
+    const player1Name = document.querySelector("#player1");
+    const player2Name = document.querySelector("#player2");
+    const submitName = document.querySelector(".input-container button");
+    const reset = document.querySelector(".reset");
+
     
     
 
     const renderBoard = () => {
         const board = gameboard.getBoard();
         cells.forEach((cell, index) => {
-        if (board[index]) {
-            cell.textContent = board[index];
-            }
+        
+        cell.textContent = board[index];
         });
     };
 
     cells.forEach((cell, index) => {
         cell.addEventListener("click", () => {
+            if (cell.textContent !== "") return;
             const outcome = gameController.playRound(index);
             if (outcome) {
                 result.textContent = outcome;
@@ -120,7 +127,24 @@ const displayController = (() => {
     const renderDisplay = () => {
         const players = gameController.getActivePlayer().name;
         displayName.textContent = players;
-    }
+    };
+
+    submitName.addEventListener("click", (e) => {
+        e.preventDefault();
+        const players = gameController.getPlayer();
+
+        players[0].name = player1Name.value;
+        players[1].name =player2Name.value;
+
+        renderDisplay();
+    }) 
+
+    reset.addEventListener("click", () => {
+        gameController.reset();
+        renderBoard();
+        result.textContent = "";
+        renderDisplay();
+    })
 
 
     return {renderBoard, renderDisplay};
