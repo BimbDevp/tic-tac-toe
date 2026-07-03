@@ -27,6 +27,8 @@ const gameController = (() => {
     const player2 = createPlayer("Player2", "O");
 
     const getPlayer = () => [player1, player2];
+
+    let gameOver = false;
     
     gameboard.getBoard();
 
@@ -43,15 +45,23 @@ const gameController = (() => {
         displayController.renderBoard();
 
         const winner = checkWinner();
-        if (winner) return `${winner.name} wins!`;
+        if (winner) {
+            gameOver = true;
+            return `${winner.name} wins!`;
+        }
 
         const tie = checkTie();
-        if (tie) return "Tie!";
+        if (tie) {
+            gameOver = true;
+            return "Tie!";
+        } 
 
         switchPlayer();
 
         displayController.renderDisplay();
     };
+
+    const getGameOver = () => gameOver;
 
     const winningPattern = [
         [0,1,2], [3,4,5], [6,7,8],
@@ -88,9 +98,11 @@ const gameController = (() => {
     const reset = () => {
         const board = gameboard.getBoard();
         board.forEach((_, i) => board[i] = "");
+        gameOver = false;
+        activePlayer = player1;
     };
 
-    return {getPlayer, getActivePlayer, playRound, reset};
+    return {getPlayer, getActivePlayer, playRound, reset, getGameOver};
 })();
 
 
@@ -117,6 +129,7 @@ const displayController = (() => {
     cells.forEach((cell, index) => {
         cell.addEventListener("click", () => {
             if (cell.textContent !== "") return;
+            if (gameController.getGameOver()) return;
             const outcome = gameController.playRound(index);
             if (outcome) {
                 result.textContent = outcome;
@@ -132,6 +145,7 @@ const displayController = (() => {
     submitName.addEventListener("click", (e) => {
         e.preventDefault();
         const players = gameController.getPlayer();
+        if (player1Name.value === "" || player2Name.value ==="") return;
 
         players[0].name = player1Name.value;
         players[1].name =player2Name.value;
