@@ -43,7 +43,7 @@ const gameController = (() => {
         displayController.renderBoard();
 
         const winner = checkWinner();
-        if (winner) return winner.name;
+        if (winner) return `${winner.name} wins!`;
 
         const tie = checkTie();
         if (tie) return "Tie!";
