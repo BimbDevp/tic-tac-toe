@@ -82,6 +82,12 @@ const gameController = (() => {
         return true;
     };
 
+
+    const reset = () => {
+        const board = gameboard.getBoard();
+        board.forEach((_, i) => board[i] = "");
+    };
+
     return {getActivePlayer, playRound};
 })();
 
@@ -123,3 +129,6 @@ const displayController = (() => {
 
 
 displayController.renderDisplay();
+
+
+
